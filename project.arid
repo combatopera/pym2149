@@ -20,7 +20,7 @@ author = Andrzej Cichocki
 author_email = 3613868+combatopera@users.noreply.github.com
 build requires +=
     Cython==$(cython_build_version)
-    $*$(numpy build_requires)
+    $(numpy lower_bound)
 buildbot enabled = true
 devel
     packages += alsa-lib-devel
@@ -42,7 +42,7 @@ requires +=
     minBlepy>=44
     $(numpy lower_bound)
     outjack>=23
-    pyrbo>=19
+    pyrbo>=25
     splut>=4
     timelyOSC>=4
 tagline = YM2149 emulator supporting YM files, OSC to JACK, PortAudio, WAV

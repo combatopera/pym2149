@@ -16,6 +16,7 @@
 # along with pym2149.  If not, see <http://www.gnu.org/licenses/>.
 
 # cython: language_level=3
+# cython: freethreading_compatible = True
 
 cimport numpy as np
 
