@@ -46,7 +46,9 @@ requires +=
     splut>=4
     timelyOSC>=4
 tagline = YM2149 emulator supporting YM files, OSC to JACK, PortAudio, WAV
-test requires += Pillow==11.0.0
+test requires +=
+    Pillow==11.0.0
+    setuptools
 upstream devel
     packages += sox
     scripts +=
