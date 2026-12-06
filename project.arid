@@ -47,7 +47,7 @@ requires +=
     timelyOSC>=4
 tagline = YM2149 emulator supporting YM files, OSC to JACK, PortAudio, WAV
 test requires +=
-    Pillow==11.0.0
+    pillow==13
     setuptools
 upstream devel
     packages += sox

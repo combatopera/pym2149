@@ -25,17 +25,15 @@ from pathlib import Path
 from PIL import Image, ImageChops
 from tempfile import NamedTemporaryFile
 from unittest import TestCase
+import pytest
 
 project = Path(__file__).parent.parent
 expecteddir = project / 'expected'
 actualdir = project / 'actual'
 
-def test_expected():
-    if batterypower():
-        return
-    for path in expecteddir.glob('**/*'):
-        if not path.is_dir():
-            yield (_comparepng if path.name.endswith('.png') else _comparetxt), path
+@pytest.mark.parametrize('path', () if batterypower() else (p for p in expecteddir.glob('**/*') if not p.is_dir()))
+def test_expected(path):
+    (_comparepng if path.name.endswith('.png') else _comparetxt)(path)
 
 @contextmanager
 def _scriptpath(relpath):
